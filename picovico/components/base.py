@@ -25,17 +25,6 @@ class PicovicoBaseComponent(object):
         assert (request_args and len(request_args) < 3)
         return getattr(self._pv_request, method)(**request_args)
 
-    def __init__(self, request_obj, name='video'):
-        """ Authenticated request object for component access. """
-        assert isinstance(request_obj, pv_base.PicovicoRequest)
-        if name not in self._components:
-            raise pv_exceptions.PicovicoComponentNotSupported('This component is not supported.')
-        self.__component = name
-        self._pv_request = request_obj
-        for name in self._names:
-            meth_name = name.format(self.component)
-            setattr(self, meth_name, getattr(self, '_{}'.format(meth_name.replace(self.component, 'component'))))
-
     @property
     def component(self):
         return self.__component
@@ -86,15 +75,6 @@ class PicovicoBaseComponent(object):
             'method': 'get',
             'url': getattr(pv_urls, 'MY_SINGLE_{}'.format(self.component.upper())),
             '{}_id'.format(id): id
-        }
-        return self._api_call(**req_args)
-
-    @pv_decorator.pv_not_implemented(_components[:2])
-    @pv_decorator.pv_auth_required
-    def _get_library_components(self):
-        req_args = {
-            'method': 'get',
-            'url': getattr(pv_urls, 'PICOVICO_{}S'.format(self.component.upper())),
         }
         return self._api_call(**req_args)
 
