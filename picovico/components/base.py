@@ -32,9 +32,6 @@ class PicovicoBaseComponent(object):
             raise pv_exceptions.PicovicoComponentNotSupported('This component is not supported.')
         self.__component = name
         self._pv_request = request_obj
-        for name in self._names:
-            meth_name = name.format(self.component)
-            setattr(self, meth_name, getattr(self, '_{}'.format(meth_name.replace(self.component, 'component'))))
 
     @property
     def component(self):
