@@ -83,10 +83,6 @@ class PicovicoRequest(object):
         if data_headers is not None:
             assert isinstance(data_headers, dict), 'data headers should be of {"key": "value"} format'
             self.headers = data_headers
-        if filename is not None:
-            assert isinstance(filename, six.string_types), 'Filename should be valid name'
-            with open(filename, 'r') as f:
-                self.request_args.update(data=f)
         self.request_args.update(method='put')
         return self.__respond()
 
