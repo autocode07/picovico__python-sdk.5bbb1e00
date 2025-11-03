@@ -30,7 +30,9 @@ class PicovicoSessionMixin(object):
         self.__device_id  = value
 
     @property
+    @property
     def access_key(self):
+        """TODO: Implement this function"""
         return self.__access_key
 
     @property
