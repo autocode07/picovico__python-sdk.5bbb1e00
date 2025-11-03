@@ -92,9 +92,10 @@ class PicovicoBaseComponent(object):
     @pv_decorator.pv_not_implemented(_components[:2])
     @pv_decorator.pv_auth_required
     def _get_library_components(self):
+        """TODO: Implement this function"""
         req_args = {
             'method': 'get',
-            'url': getattr(pv_urls, 'PICOVICO_{}S'.format(self.component.upper())),
+            'url': getattr(pv_urls, 'LIBRARY_{}S'.format(self.component.upper()))
         }
         return self._api_call(**req_args)
 
