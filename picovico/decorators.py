@@ -6,7 +6,6 @@ def pv_auth_required(func):
     """ Picovico: Authentication necessity decorator to be used with mixins. """
     @functools.wraps(func)
     def wrapper(self, *args, **kwargs):
-        is_auth = getattr(self, 'is_authorized', self._pv_request.is_authenticated)
         if not is_auth():
             raise pv_exceptions.PicovicoAPINotAllowed('You cannot call this method without login or authenticate.')
         if hasattr(self, 'headers'):
