@@ -43,13 +43,6 @@ class PicovicoRequest(object):
     def headers(self):
         return self.__headers
 
-    @headers.setter
-    def headers(self, value):
-        if self.headers:
-            self.__headers.update(value)
-        else:
-            self.__headers = value
-
     def __get_args_for_url(self, url):
         self.endpoint = url
         args =  {'url': self.endpoint}
