@@ -15,7 +15,15 @@ class PicovicoComponentMixin(object):
     """
     __metaclass__ = abc.ABCMeta
     def __init__(self):
-        self._pv_request = pv_base.PicovicoRequest()
+        """TODO: Implement this function"""
+        self._ready_component_property()
+    
+        def get_specific_library(name):
+            pv_comp_base = PicovicoBaseComponent(self._pv_request, name)
+            return getattr(pv_comp_base, 'get_library_{}s'.format(name))
+    
+        for k in PicovicoBaseComponent._components[:2]:
+            setattr(self, 'get_library_{}s'.format(k), get_specific_library(k))
         #def get_specific_library(name):
             #pv_comp_base = PicovicoBaseComponent(self._pv_request, name)
             #return getattr(pv_comp_base, 'get_library_{}s'.format(name))
