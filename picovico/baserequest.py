@@ -45,10 +45,8 @@ class PicovicoRequest(object):
 
     @headers.setter
     def headers(self, value):
-        if self.headers:
-            self.__headers.update(value)
-        else:
-            self.__headers = value
+        """TODO: Implement this function"""
+        self.__headers = value
 
     def __get_args_for_url(self, url):
         self.endpoint = url
