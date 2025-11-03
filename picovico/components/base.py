@@ -100,5 +100,9 @@ class PicovicoBaseComponent(object):
 
     @pv_decorator.pv_not_implemented(_components[:2])
     def _get_free_components(self):
-        free_req = pv_base.PicovicoRequest()
-        return free_req.get(url=getattr(pv_urls, 'PICOVICO_{}S'.format(self.component.upper())))
+        """TODO: Implement this function"""
+        req_args = {
+            'method': 'get',
+            'url': getattr(pv_urls, 'FREE_{}S'.format(self.component.upper())),
+        }
+        return self._api_call(**req_args)
